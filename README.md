@@ -15,11 +15,19 @@ The extension is local-only: no backend, no telemetry, no analytics, no remote a
 ```text
 extension/          Manifest V3 extension source loaded directly by the browser
 extension/shared/   Pure URL, filter, settings, and storage helpers
+docs/               Original implementation prompt and decisions log
 scripts/            Node tooling for packaging
 tests/unit/         Node unit tests for pure logic
 tests/e2e/          Playwright extension UI tests
 dist/               Generated ZIP output
 ```
+
+## Project Source Notes
+
+This repository was originally built from two planning documents that are kept under `docs/`:
+
+- `docs/implementation-prompt.md`: the original implementation prompt used to create the extension.
+- `docs/decisions-log.md`: the product and technical decisions captured before implementation.
 
 ## Architecture
 
