@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Federation Download Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div>
+        <h1>Federation Download Helper</h1>
+        <p id="status" aria-live="polite">Ready.</p>
+      </div>
+      <nav aria-label="Extension pages">
+        <button id="settingsButton" type="button" title="Settings">Settings</button>
+        <button id="helpButton" type="button" title="Help">Help</button>
+      </nav>
+    </header>
+
+    <section class="controls" aria-label="Extraction controls">
+      <button id="extractButton" type="button" class="primary">Extract</button>
+      <div class="field">
+        <label for="includeTerms">Include terms</label>
+        <input id="includeTerms" type="text" autocomplete="off" placeholder="poster, 1080, cover">
+      </div>
+      <div class="field">
+        <label for="excludeTerms">Exclude terms</label>
+        <input id="excludeTerms" type="text" autocomplete="off" placeholder="thumb, preview">
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="matchTarget">Match target</label>
+          <select id="matchTarget">
+            <option value="fullUrl">Full URL</option>
+            <option value="filename">Filename only</option>
+            <option value="domain">Domain only</option>
+            <option value="path">Path only</option>
+            <option value="extension">Extension only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="matchMode">Match mode</label>
+          <select id="matchMode">
+            <option value="any">Match any term</option>
+            <option value="all">Match all terms</option>
+          </select>
+        </div>
+      </div>
+      <button id="clearFiltersButton" type="button">Clear filters</button>
+    </section>
+
+    <details id="advancedDetails">
+      <summary>Advanced sources</summary>
+      <fieldset>
+        <legend>Optional extraction sources</legend>
+        <label><input type="checkbox" data-source="src"> src attributes</label>
+        <label><input type="checkbox" data-source="srcset"> srcset attributes</label>
+        <label><input type="checkbox" data-source="mediaSource"> audio/video source tags</label>
+        <label><input type="checkbox" data-source="inlineText"> inline text URLs</label>
+        <label><input type="checkbox" data-source="dataAttributes"> data-* attributes</label>
+        <label><input type="checkbox" data-source="htmlScan"> full HTML scan</label>
+        <label><input type="checkbox" data-source="hrefDownloadAttribute"> anchor download attribute</label>
+      </fieldset>
+    </details>
+
+    <section class="results" aria-label="Results">
+      <ol id="previewList" class="preview-list"></ol>
+      <div id="previewNote" class="note"></div>
+      <div class="actions">
+        <button id="copyButton" type="button">Copy URLs</button>
+        <button id="downloadButton" type="button">Download .txt</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared/defaults.js"></script>
+  <script src="shared/urlUtils.js"></script>
+  <script src="shared/filters.js"></script>
+  <script src="shared/settingsValidation.js"></script>
+  <script src="shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

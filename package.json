@@ -1,0 +1,19 @@
+{
+  "name": "federation-download-helper",
+  "version": "0.1.0",
+  "description": "Extract file URLs from the active web page, filter them, and copy or download the results as a text file.",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test tests/e2e",
+    "package": "node scripts/package-extension.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "jsdom": "29.1.1"
+  }
+}

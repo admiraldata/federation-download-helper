@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Federation Download Helper Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Federation Download Helper Settings</h1>
+      <p id="status" aria-live="polite">Ready.</p>
+    </header>
+
+    <section>
+      <h2>File Extensions</h2>
+      <div id="categoryList"></div>
+      <div class="custom-box">
+        <label><input id="customEnabled" type="checkbox"> Enable custom extensions</label>
+        <label for="customExtensions">Custom extensions</label>
+        <textarea id="customExtensions" rows="4" spellcheck="false" placeholder="tar.gz, min.js, css.map"></textarea>
+      </div>
+      <div class="button-row">
+        <button id="saveButton" type="button">Save settings</button>
+        <button id="resetExtensionsButton" type="button">Reset default extensions</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Import and Export</h2>
+      <button id="exportButton" type="button">Export settings</button>
+      <label for="exportText">Export JSON</label>
+      <textarea id="exportText" rows="8" readonly spellcheck="false"></textarea>
+      <label for="importText">Import JSON</label>
+      <textarea id="importText" rows="8" spellcheck="false"></textarea>
+      <button id="importButton" type="button">Import settings</button>
+    </section>
+
+    <section>
+      <h2>Reset</h2>
+      <button id="resetAllButton" type="button" class="danger">Reset all settings</button>
+    </section>
+  </main>
+
+  <script src="shared/defaults.js"></script>
+  <script src="shared/urlUtils.js"></script>
+  <script src="shared/filters.js"></script>
+  <script src="shared/settingsValidation.js"></script>
+  <script src="shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

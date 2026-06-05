@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Federation Download Helper Help</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Federation Download Helper</h1>
+    <section>
+      <h2>What It Does</h2>
+      <p>Federation Download Helper extracts file URLs from the active page after you click Extract. It shows a preview, then lets you copy the URL list or save the same list as a .txt file.</p>
+    </section>
+    <section>
+      <h2>Using The Popup</h2>
+      <p>Open the toolbar popup, click Extract, review the preview, then use Copy URLs or Download .txt. The output is URL-only text with one URL per line.</p>
+    </section>
+    <section>
+      <h2>Filters</h2>
+      <p>Include and exclude filters use comma-separated plain text terms. Empty include terms include every detected file URL. Exclude terms always win. Match targets are full URL, filename, domain, path, and extension. Match modes are any term or all terms.</p>
+    </section>
+    <section>
+      <h2>Advanced Sources</h2>
+      <p>Normal href extraction is always enabled. Optional sources include src, srcset, audio/video source tags, inline text URLs, data-* attributes, full HTML scan, and anchor download attribute detection.</p>
+    </section>
+    <section>
+      <h2>Limitations</h2>
+      <p>The extension supports normal http and https HTML pages. It does not support file pages, browser internal pages, extension store pages, browser PDF viewer extraction, login automation, background access, redirects, or network requests to detect file types.</p>
+    </section>
+    <section>
+      <h2>Privacy</h2>
+      <p>The extension runs locally in the browser. It extracts from the active tab only after the user clicks Extract. It does not send URLs to any server, does not store extracted URLs, stores settings locally using browser extension storage, and uses browser downloads only to save the generated .txt file.</p>
+    </section>
+    <section>
+      <h2>Permissions</h2>
+      <p>activeTab: lets the extension access the current page only after you click Extract.</p>
+      <p>scripting: lets the extension run the extraction code on the current page.</p>
+      <p>downloads: lets the extension save the generated .txt file.</p>
+      <p>storage: lets the extension remember your settings.</p>
+    </section>
+  </main>
+</body>
+</html>
