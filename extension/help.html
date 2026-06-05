@@ -23,11 +23,19 @@
     </section>
     <section>
       <h2>Advanced Sources</h2>
-      <p>Normal href extraction is always enabled. Optional sources include src, srcset, audio/video source tags, inline text URLs, data-* attributes, full HTML scan, anchor download attribute detection, and one-level same-origin directory pages.</p>
+      <p>Normal href extraction is always enabled. Optional sources include src, srcset, audio/video source tags, inline text URLs, data-* attributes, full HTML scan, anchor download attribute detection, and one-level same-origin directory pages. Enable one-level directory pages for directory listings where the current page links to folders and the files are listed one page deeper.</p>
     </section>
     <section>
       <h2>Limitations</h2>
       <p>The extension supports normal http and https HTML pages. It does not support file pages, browser internal pages, extension store pages, browser PDF viewer extraction, login automation, background access, redirects, or network requests to detect file types. One-level directory extraction fetches only same-origin child directory pages linked from the current page and does not recurse.</p>
+    </section>
+    <section>
+      <h2>FAQ</h2>
+      <h3>Why does a Basic Auth directory page say Cannot access this page?</h3>
+      <p>If the page URL includes embedded credentials, browser extension APIs and page fetch calls can behave differently from normal top-level navigation. Open the page without credentials in the address bar, let the browser prompt for Basic Auth or use the site's normal login flow, then run extraction after the directory listing is visible.</p>
+      <p>If the message still appears, check the browser's extension site access settings and make sure Federation Download Helper is allowed on that host. The extension does not store credentials, automate login, or bypass permissions.</p>
+      <h3>How do I extract files from one level inside a directory listing?</h3>
+      <p>Open Advanced sources, enable one-level directory pages, then click Extract. The extension fetches same-origin child directory pages from the current listing and extracts matching file URLs from those pages. It does not recurse into deeper folders, fetch off-site links, or follow redirects.</p>
     </section>
     <section>
       <h2>Privacy</h2>

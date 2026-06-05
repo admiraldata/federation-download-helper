@@ -49,6 +49,22 @@ Copy and download output is identical: URL-only text, one URL per line, capped a
 
 For directory index pages, open **Advanced sources** and enable **one-level directory pages**. This fetches same-origin child directory pages linked from the current page and extracts file URLs from those pages. It does not recurse beyond one level, does not follow redirects, and does not fetch off-site links.
 
+## FAQ
+
+### Why does a Basic Auth directory page say `Cannot access this page`?
+
+If the page URL includes embedded credentials, such as `https://user:password@example.com/files/`, browser extension APIs and page `fetch()` calls can behave differently from normal top-level navigation. The extension may fail to inject into the page or may be unable to fetch one-level child directory pages.
+
+Use the page without credentials in the address bar, for example `https://example.com/files/`, then let the browser prompt for Basic Auth or use the site's normal login flow. After the directory listing is visible in the tab, open the extension popup and click **Extract**.
+
+If the message still appears, check the browser's extension site access settings and make sure Federation Download Helper is allowed to run on that host. The extension still does not store credentials, automate login, or bypass permissions.
+
+### How do I extract files from one level inside a directory listing?
+
+Open the popup, expand **Advanced sources**, enable **one-level directory pages**, then click **Extract**. The extension fetches same-origin child directory links from the current page and extracts matching file URLs from those child pages.
+
+This is intentionally limited: it does not recurse into grandchildren, does not fetch off-site links, does not follow redirects, and does not infer file types with network requests.
+
 ## Modify Extension Categories
 
 Open the extension settings page from the popup. You can enable or disable categories, disable individual built-in extensions, and add custom extensions. Custom extensions may include compound extensions such as `tar.gz`, `min.js`, and `css.map`.
