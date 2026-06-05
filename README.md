@@ -47,6 +47,8 @@ The options page owns extension categories, individual extension toggles, custom
 
 Copy and download output is identical: URL-only text, one URL per line, capped at the first 1,000 filtered URLs.
 
+For directory index pages, open **Advanced sources** and enable **one-level directory pages**. This fetches same-origin child directory pages linked from the current page and extracts file URLs from those pages. It does not recurse beyond one level, does not follow redirects, and does not fetch off-site links.
+
 ## Modify Extension Categories
 
 Open the extension settings page from the popup. You can enable or disable categories, disable individual built-in extensions, and add custom extensions. Custom extensions may include compound extensions such as `tar.gz`, `min.js`, and `css.map`.
@@ -106,3 +108,4 @@ The extension runs locally in the browser. It processes only the active tab afte
 - Does not click pagination, show-more controls, lazy galleries, or infinite-scroll content.
 - Does not follow redirects or make network requests to infer file types.
 - Same-origin iframes are scanned where browser access allows it; cross-origin iframes are skipped.
+- One-level directory extraction is same-origin only and non-recursive.

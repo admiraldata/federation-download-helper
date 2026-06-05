@@ -18,7 +18,8 @@
         inlineText: false,
         dataAttributes: false,
         htmlScan: false,
-        hrefDownloadAttribute: false
+        hrefDownloadAttribute: false,
+        oneLevelDirectoryPages: false
       },
       filters: {
         includeTerms: "",

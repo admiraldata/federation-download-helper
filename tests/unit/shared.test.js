@@ -97,7 +97,7 @@ test("validates imports atomically and rejects unsupported schemas or no active 
   assert.equal(global.FDH.validateImportedSettings({ schemaVersion: 1, settings: none }).ok, false);
 });
 
-test("extractor respects document base URI, advanced sources, hidden links, and same-origin iframe", () => {
+test("extractor respects document base URI, advanced sources, hidden links, and same-origin iframe", async () => {
   const dom = new JSDOM(`<!doctype html>
     <base href="https://cdn.example.com/assets/">
     <a href="video.mp4#part">Video</a>
@@ -121,7 +121,7 @@ test("extractor respects document base URI, advanced sources, hidden links, and 
     htmlScan: false,
     hrefDownloadAttribute: true
   };
-  const result = global.FDH.extractFromDocument(settings.sources, settings);
+  const result = await global.FDH.extractFromDocument(settings.sources, settings);
   assert.deepEqual(result.results.map((row) => [row.source, row.url]), [
     ["href", "https://cdn.example.com/assets/video.mp4"],
     ["href-download-attribute", "https://cdn.example.com/download/123"],
@@ -130,5 +130,43 @@ test("extractor respects document base URI, advanced sources, hidden links, and 
     ["srcset", "https://cdn.example.com/assets/large.webp"],
     ["data-attribute", "https://cdn.example.com/assets/data.csv"],
     ["inline-text", "https://cdn.example.com/text/audio.mp3"]
+  ]);
+});
+
+test("extractor can fetch same-origin child directory pages one level deep", async () => {
+  const dom = new JSDOM(`<!doctype html>
+    <a href="/">Go up</a>
+    <a href="Movie%20A/">Movie A</a>
+    <a href="Movie%20B/">Movie B</a>
+    <a href="https://other.example.com/Movie%20C/">Other origin</a>`, { url: "https://seed.example.com/unused/" });
+  global.window = dom.window;
+  global.document = dom.window.document;
+  global.location = dom.window.location;
+  global.DOMParser = dom.window.DOMParser;
+  global.fetch = async (url) => ({
+    ok: true,
+    text: async () => url.endsWith("Movie%20A/")
+      ? `<a href="movie-a.mp4#frag">Video</a><a href="notes.txt?token=ABC">Notes</a>`
+      : `<a href="movie-b.mkv">Video</a><a href="Subdir/">Nested directory</a>`
+  });
+  Object.assign(global.FDH, require("../../extension/contentExtractor"));
+  const settings = defaults();
+  settings.sources = {
+    src: false,
+    srcset: false,
+    mediaSource: false,
+    inlineText: false,
+    dataAttributes: false,
+    htmlScan: false,
+    hrefDownloadAttribute: false,
+    oneLevelDirectoryPages: true
+  };
+
+  const result = await global.FDH.extractFromDocument(settings.sources, settings);
+
+  assert.deepEqual(result.results.map((row) => [row.source, row.url]), [
+    ["one-level-href", "https://seed.example.com/unused/Movie%20A/movie-a.mp4"],
+    ["one-level-href", "https://seed.example.com/unused/Movie%20A/notes.txt?token=ABC"],
+    ["one-level-href", "https://seed.example.com/unused/Movie%20B/movie-b.mkv"]
   ]);
 });

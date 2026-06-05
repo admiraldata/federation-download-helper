@@ -1,7 +1,7 @@
 (function initSettingsValidation(root) {
   const defaults = root.FDH?.DEFAULT_SETTINGS;
   const categories = root.FDH?.EXTENSION_CATEGORIES || {};
-  const sourceKeys = ["src", "srcset", "mediaSource", "inlineText", "dataAttributes", "htmlScan", "hrefDownloadAttribute"];
+  const sourceKeys = ["src", "srcset", "mediaSource", "inlineText", "dataAttributes", "htmlScan", "hrefDownloadAttribute", "oneLevelDirectoryPages"];
   const targets = new Set(["fullUrl", "filename", "domain", "path", "extension"]);
   const modes = new Set(["any", "all"]);
 

@@ -136,6 +136,30 @@ test.describe("Federation Download Helper extension", () => {
     await expect(popup.locator("#previewList li")).toHaveCount(2);
   });
 
+  test("one-level directory source extracts files from same-origin child listings", async () => {
+    const page = await context.newPage();
+    routes.set("/unused/", `
+      <a href="/">Go up</a>
+      <a href="/unused/Movie%20A/">Movie A</a>
+      <a href="/other/">Sibling</a>
+      <a href="https://example.com/offsite/">Offsite</a>
+    `);
+    routes.set("/unused/Movie%20A/", `
+      <a href="feature.mp4#watch">Feature</a>
+      <a href="poster.jpg">Poster</a>
+    `);
+    await page.goto(`${baseUrl}/unused/`);
+    const popup = await popupFor(page);
+    await popup.locator("summary").click();
+    await popup.locator('[data-source="oneLevelDirectoryPages"]').check();
+    await popup.getByRole("button", { name: "Extract" }).click();
+
+    await expect(popup.locator("#status")).toContainText("Found 2 file URLs");
+    await expect(popup.locator("#previewList li")).toHaveCount(2);
+    await expect(popup.locator("#previewList")).toContainText("one-level-href");
+    await expect(popup.locator("#previewList")).toContainText(`${baseUrl}/unused/Movie%20A/feature.mp4`);
+  });
+
   test("options export, invalid import, valid import, reset, and help page work", async () => {
     const popup = await context.newPage();
     await popup.goto(`chrome-extension://${extensionId}/popup.html`);

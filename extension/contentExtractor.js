@@ -6,7 +6,7 @@
     let rawCount = 0;
     let limited = false;
 
-    function add(rawUrl, source, detectionExtension) {
+    function add(rawUrl, source, detectionExtension, baseUrlOverride) {
       if (limited || !rawUrl) return;
       rawCount += 1;
       if (rawCount > root.FDH.RAW_CANDIDATE_LIMIT) {
@@ -16,7 +16,7 @@
       const rawKey = `${source}:${rawUrl}`;
       if (seenRaw.has(rawKey)) return;
       seenRaw.add(rawKey);
-      const url = root.FDH.normalizeUrl(rawUrl, baseUrl);
+      const url = root.FDH.normalizeUrl(rawUrl, baseUrlOverride || baseUrl);
       if (!url || seenUrl.has(url)) return;
       const extension = detectionExtension || root.FDH.matchFileUrl(url, enabledExtensions);
       if (!extension) return;
@@ -41,14 +41,51 @@
     matches.forEach((url) => collector.add(url, source));
   }
 
-  function extractFromDocument(sourceOptions, settings) {
+  function sameOriginChildDirectoryUrl(rawUrl, baseUrl, currentUrl) {
+    const normalized = root.FDH.normalizeUrl(rawUrl, baseUrl);
+    if (!normalized) return null;
+    try {
+      const child = new URL(normalized);
+      const current = new URL(currentUrl);
+      if (child.origin !== current.origin) return null;
+      if (!child.pathname.endsWith("/")) return null;
+      if (child.pathname === current.pathname) return null;
+      if (!child.pathname.startsWith(current.pathname)) return null;
+      return child.href;
+    } catch {
+      return null;
+    }
+  }
+
+  async function scanOneLevelDirectoryPage(directoryUrl, collector) {
+    try {
+      const response = await fetch(directoryUrl, { credentials: "include", redirect: "error" });
+      if (!response.ok) return;
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      doc.querySelectorAll("a[href]").forEach((anchor) => {
+        collector.add(anchor.getAttribute("href"), "one-level-href", null, directoryUrl);
+      });
+    } catch {}
+  }
+
+  async function extractFromDocument(sourceOptions, settings) {
     const enabledExtensions = root.FDH.getEnabledExtensions(settings, root.FDH.EXTENSION_CATEGORIES);
     const collector = createCollector(document.baseURI, enabledExtensions);
+    const directoryUrls = [];
+    const seenDirectories = new Set();
 
     walkDocuments(document, (doc) => {
       doc.querySelectorAll("a[href]").forEach((anchor) => {
         const href = anchor.getAttribute("href");
         collector.add(href, "href");
+        if (sourceOptions.oneLevelDirectoryPages) {
+          const directoryUrl = sameOriginChildDirectoryUrl(href, doc.baseURI, location.href);
+          if (directoryUrl && !seenDirectories.has(directoryUrl)) {
+            seenDirectories.add(directoryUrl);
+            directoryUrls.push(directoryUrl);
+          }
+        }
         if (sourceOptions.hrefDownloadAttribute && anchor.hasAttribute("download")) {
           const normalized = root.FDH.normalizeUrl(href, doc.baseURI);
           if (!normalized || root.FDH.matchFileUrl(normalized, enabledExtensions)) return;
@@ -79,6 +116,11 @@
       if (sourceOptions.inlineText) scanTextUrls(doc.body?.innerText || doc.body?.textContent || "", collector, "inline-text");
       if (sourceOptions.htmlScan) scanTextUrls(doc.documentElement?.outerHTML || "", collector, "html-scan");
     });
+
+    for (const directoryUrl of directoryUrls) {
+      if (collector.limited) break;
+      await scanOneLevelDirectoryPage(directoryUrl, collector);
+    }
 
     return { results: collector.results, limited: collector.limited, pageUrl: location.href, hostname: location.hostname };
   }
